@@ -1,0 +1,9 @@
+<resources>
+    <style name="Watch" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorAccent">#75E4A8</item>
+        <item name="android:windowBackground">@color/watch_surface</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

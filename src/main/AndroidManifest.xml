@@ -1,0 +1,35 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.WRITE_CONTACTS"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.BODY_SENSORS"/>
+    <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false"/>
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-feature android:name="android.hardware.telephony" android:required="true"/>
+    <application android:label="Max Call" android:icon="@drawable/launcher" android:roundIcon="@drawable/launcher" android:theme="@style/Watch" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.DIAL"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.DIAL"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="tel"/></intent-filter>
+        </activity>
+        <activity android:name=".ContactMenuActivity" android:exported="false"/>
+        <activity android:name=".BookActivity" android:exported="false"/>
+        <activity android:name=".FilterSettings" android:exported="false"/>
+        <activity android:name=".EditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name=".CallActivity" android:exported="false" android:enableOnBackInvokedCallback="false" android:launchMode="singleTask" android:taskAffinity="ru.maxcall.calls"
+            android:excludeFromRecents="true" android:showWhenLocked="true" android:turnScreenOn="true"/>
+        <receiver android:name=".OutgoingFilter" android:exported="true">
+            <intent-filter android:priority="-999"><action android:name="android.intent.action.NEW_OUTGOING_CALL"/></intent-filter>
+        </receiver>
+        <service android:name=".IncomingFilter" android:exported="true" android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter><action android:name="android.telecom.CallScreeningService"/></intent-filter>
+        </service>
+        <service android:name=".PhoneService" android:exported="true" android:permission="android.permission.BIND_INCALL_SERVICE">
+            <intent-filter><action android:name="android.telecom.InCallService"/></intent-filter>
+            <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI" android:value="true"/>
+        </service>
+    </application>
+</manifest>

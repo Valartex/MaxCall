@@ -1,0 +1,17 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/contactCard" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/watch_surface">
+    <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+    <TextView android:id="@+id/initial" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textSize="48sp" android:textColor="#69968C" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/shade" android:paddingTop="10dp" android:paddingBottom="3dp" android:paddingHorizontal="6dp">
+            <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:textSize="20sp" android:textColor="#FFFFFF"/>
+            <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="2" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="13sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:orientation="horizontal">
+            <ImageButton android:id="@+id/answer" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="#147948" android:src="@drawable/phone" android:contentDescription="@string/answer" android:visibility="gone"/>
+            <ImageButton android:id="@+id/action" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="#147948" android:contentDescription="@string/phone" android:src="@drawable/phone"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ViewStub android:id="@+id/volumeStub" android:layout="@layout/call_volume"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="22dp"/>
+</FrameLayout>

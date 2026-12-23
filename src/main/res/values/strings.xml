@@ -1,0 +1,12 @@
+<resources>
+    <string-array name="contact_menu">
+        <item>Настройки приложения</item>
+        <item>Управление контактами</item>
+    </string-array>
+    <string name="answer">Ответить</string>
+    <string name="phone">Позвонить</string>
+    <string name="call_volume">Громкость %1$d/%2$d</string>
+    <string name="confirm_delete">Удалить «%1$s» из общей телефонной книги?</string>
+    <string name="filter_description">Входящие и исходящие — только для контактов. Скрытые номера блокируются. Экстренный набор доступен.</string>
+    <string name="filter_needs_dialer">Для фильтрации выберите Max Call основным телефоном.</string>
+</resources>
