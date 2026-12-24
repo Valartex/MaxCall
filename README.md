@@ -2,6 +2,12 @@
 
 Приложение создано для часов **W&O X9 CALL** на Android 8.1. Крупные карточки контактов, управление коронкой и фильтр звонков.
 
+## Скриншоты
+
+| Карточка контакта | Телефонная книга | Добавление контакта | Фильтр звонков |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/contact-card.png" alt="Карточка контакта с кнопкой звонка" width="200"> | <img src="docs/screenshots/contacts.png" alt="Список контактов" width="200"> | <img src="docs/screenshots/contact-editor.png" alt="Добавление имени, телефона и фотографии контакта" width="200"> | <img src="docs/screenshots/call-filter.png" alt="Настройки фильтра звонков" width="200"> |
+
 ## Установка
 
 Скачайте [MaxCall-1.9.apk](https://github.com/Valartex/MaxCall/releases/latest/download/MaxCall-1.9.apk), откройте файл на часах и подтвердите установку. Версию 1.9 можно установить поверх предыдущих версий.
