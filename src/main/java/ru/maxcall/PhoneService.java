@@ -9,6 +9,7 @@ import java.util.ArrayList;
 public class PhoneService extends InCallService {
     private static final ArrayList<Call> calls = new ArrayList<>();
     private final java.util.HashSet<Call> checking = new java.util.HashSet<>();
+    private boolean speakerRequested;
     static Runnable listener;
     private final Call.Callback callback = new Call.Callback() {
         @Override public void onStateChanged(Call call,int state) { update(); }
@@ -75,7 +76,30 @@ public class PhoneService extends InCallService {
         return new Intent(this,CallActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     }
     private void showScreen() { startActivity(screen()); }
+    @Override public void onCallAudioStateChanged(CallAudioState state) {
+        super.onCallAudioStateChanged(state);
+        selectWatchSpeaker(state);
+    }
+    private void selectWatchSpeaker(CallAudioState audio) {
+        boolean active = false;
+        for (Call call : calls) {
+            if (call.getState() == Call.STATE_ACTIVE) { active = true; break; }
+        }
+        if (!active) { speakerRequested = false; return; }
+        if (audio == null) return;
+        int routes = audio.getSupportedRouteMask();
+        if ((routes & (CallAudioState.ROUTE_BLUETOOTH | CallAudioState.ROUTE_WIRED_HEADSET)) != 0) {
+            speakerRequested = false;
+            return;
+        }
+        if (!speakerRequested && audio.getRoute() == CallAudioState.ROUTE_EARPIECE
+                && (routes & CallAudioState.ROUTE_SPEAKER) != 0) {
+            speakerRequested = true;
+            setAudioRoute(CallAudioState.ROUTE_SPEAKER);
+        }
+    }
     private void update() {
+        selectWatchSpeaker(getCallAudioState());
         if (listener != null) listener.run();
         Call call = current();
         NotificationManager manager = getSystemService(NotificationManager.class);
